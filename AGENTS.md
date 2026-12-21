@@ -2,12 +2,12 @@
 
 ## Project Structure & Module Organization
 
-This repository is a small Node.js and Express application. `server.js` configures the HTTP app and mounts routers. `routes/` contains endpoint handlers; `lib/` contains business logic for orders, pricing, tax, coupons, inventory, customer ledger, reports, invoices, dates, and JSON storage. `public/` holds the browser UI (`index.html`, `js/`, and `css/`). `config.js` contains shop and business-rule configuration. `data/db.json` is the application’s persisted sample/runtime data. `docs/` contains project documentation and diagrams. No test directory or test files are currently present.
+This repository is a small Node.js and Express application. `server.js` configures the HTTP app and mounts routers. `routes/` contains endpoint handlers; `lib/` contains business logic for orders, pricing, tax, coupons, inventory, customer ledger, reports, invoices, dates, and JSON storage. `public/` holds the browser UI (`index.html`, `js/`, and `css/`). `config.js` contains shop and business-rule configuration. `data/db.json` is the application’s persisted sample/runtime data. `docs/` contains project documentation and diagrams. `test/` contains tests using Node.js’s built-in test runner.
 
 ## Build, Test, and Development Commands
 
 - `npm start` — start the Express server (defaults to port 3000; set `PORT` to override).
-- `npm test` — currently a placeholder that exits with an error; no automated test suite is configured.
+- `npm test` — runs the automated tests with Node.js’s built-in test runner (`node --test`).
 
 There is no build, lint, or format script in `package.json`. Make changes in the source files directly and describe any manual verification performed in the pull request.
 
@@ -17,7 +17,7 @@ Follow the existing CommonJS JavaScript style: `require()` imports, `module.expo
 
 ## Testing Guidelines
 
-No test framework or coverage requirement is configured. For logic changes, add focused tests if introducing a test setup, and cover boundary cases such as stock limits, coupon minimums, GST fallback rates, and Khata credit limits. Do not report `npm test` as passing: it is currently a placeholder failure.
+Tests use Node.js’s built-in test runner; there is no separate test framework or coverage requirement configured. `test/invoice.test.js` checks that invoice calculations match checkout calculations for representative GST slab and coupon cases, including saved order lines without an explicit `gstRate`. Run `npm test` before reporting test results. Add focused cases for relevant behavior, including boundaries such as stock limits, coupon minimums, GST fallback rates, and Khata credit limits; the current suite does not cover all of these areas.
 
 ## Commits & Pull Requests
 
