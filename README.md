@@ -9,7 +9,7 @@ Invoices did not match checkout for GST and coupon discounts.
 `lib/invoice.js` now uses the same calculation as checkout (`lib/pricing.js`).
 
 ## Result
-Invoice total and GST match the recorded values for all 8 sample orders. 5 automated tests pass.
+Invoice total and GST match the recorded values for all 8 sample orders. 8 automated tests pass.
 
 ## Run it
     npm install
